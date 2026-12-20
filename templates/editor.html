@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="flex"><h1>Chart studio</h1>
+{% if g.user %}<button class="primary" id="save">Save chart</button>
+{% else %}<a href="/account/login">Sign in to save your work →</a>{% endif %}</div>
+<div class="layout">
+<section class="card">
+<h2>Design</h2>
+<label>Chart title<input id="title" maxlength="70"></label>
+<div class="pair"><label>Chart type<select id="kind">{% for kind in ['Line','Pie','Bar','Area','Scatter'] %}<option>{{ kind }}</option>{% endfor %}</select></label>
+<label>Color<input type="color" id="color"></label></div>
+<div class="pair" id="axes"><label>X-axis<input id="x" maxlength="40"></label><label>Y-axis<input id="y" maxlength="40"></label></div>
+<hr>
+<div class="flex"><h2>Data</h2><button id="import">Import CSV</button><input hidden type="file" accept=".csv" id="file"></div>
+<p id="hint"></p>
+<div id="rows"></div>
+<button id="add">+ Add row</button>
+</section>
+<section class="card preview">
+<div class="flex"><h2>Preview</h2><div><button data-format="png">↓ PNG</button> <button data-format="svg">↓ SVG</button></div></div>
+<img id="image" alt="Chart preview">
+<div class="flex"><span id="status" role="status"></span><button id="sample">Load example</button></div>
+</section>
+</div>
+<script id="initial" type="application/json">{{ chart|tojson }}</script>
+<script src="/static/editor.js"></script>
+{% endblock %}

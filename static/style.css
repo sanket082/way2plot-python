@@ -1,0 +1,33 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fa;color:#17263d;font:15px/1.5 system-ui,sans-serif}
+header{background:white;border-bottom:1px solid #e2e7ef}
+nav,main{width:min(1180px,94%);margin:auto}
+nav,.flex,.brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.flex{justify-content:space-between}
+nav{padding:16px 0}
+.brand{margin-right:auto;font-weight:800;font-size:21px;color:#17263d;letter-spacing:-.7px;gap:9px}
+a{color:#4a42be;text-decoration:none;font-weight:600}
+main{padding:28px 0 60px}
+h1{font-size:30px;letter-spacing:-1px;margin:0}
+h2{font-size:18px;margin:0}
+.layout,.pair,.row{display:grid;gap:18px;grid-template-columns:minmax(320px,34%) minmax(0,1fr);align-items:start}
+.card{background:white;border:1px solid #e0e5ef;border-radius:17px;padding:24px;margin-top:20px;box-shadow:0 4px 14px #192b4706}
+input,button,select,.primary{font:inherit;color:inherit;border:1px solid #d8deea;border-radius:8px;background:white;padding:8px 12px}
+button,.primary{font-size:14px;cursor:pointer;font-weight:600}
+.primary{background:#5146df;color:white;border-color:#5146df}
+button:hover,.primary:hover{filter:brightness(.94)}
+label{display:block;margin-top:15px;font-size:13px;font-weight:600;color:#475776}
+input,select{width:100%;font-size:15px;font-weight:400;margin-top:5px;min-width:0;height:41px}
+input[type=color]{padding:4px;cursor:pointer}
+.pair{grid-template-columns:1fr 1fr;gap:12px}
+.row{grid-template-columns:1.4fr 1fr auto;gap:6px;align-items:end}
+.row button{height:41px}
+#rows{max-height:320px;overflow:auto;margin-bottom:12px}
+hr{border:none;border-top:1px solid #e0e5ef;margin:22px 0}
+p,#status{font-size:14px;color:#566882}
+.preview{position:sticky;top:16px}
+img{width:100%;display:block;margin:25px 0;aspect-ratio:5/3}
+.auth{max-width:420px;margin:6vh auto}
+.auth button{margin:20px 12px 0 0}
+[hidden]{display:none}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.preview{grid-row:1;position:static}.card{padding:15px}nav{gap:10px;font-size:13px}.brand{font-size:18px}h1{font-size:24px}}

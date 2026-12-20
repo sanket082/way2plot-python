@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+{% set title = dict(register='Create account',login='Sign in',change='Change password',forgot='Send recovery link',verify='Verify email',reset='Reset password')[action] %}
+<form class="card auth" method="post">
+<h1>{{ title }}</h1>
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{% if action in ('register','login','forgot') %}<label>Email<input type="email" name="email" required></label>{% endif %}
+{% if action=='change' %}<label>Current password<input type="password" name="current" required></label>{% endif %}
+{% if action not in ('verify','forgot') %}<label>{{ 'New password' if action in ('reset','change') else 'Password' }}<input type="password" name="password" required minlength="10" maxlength="256" placeholder="At least 10 characters"></label>{% endif %}
+<button class="primary">{{ title }}</button>
+{% if action=='login' %}<a href="/account/forgot">Forgot password?</a>{% endif %}
+</form>
+{% endblock %}

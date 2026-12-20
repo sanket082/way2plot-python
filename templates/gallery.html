@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="flex"><h1>My charts</h1><a href="/" class="primary">+ New chart</a></div>
+{% for id, data, updated in charts %}
+<section class="card flex"><div><a href="/edit/{{ id }}"><strong>{{ data.title }}</strong></a>
+<p>{{ data.kind }} · {{ data.rows|length }} rows · {{ updated }} UTC</p></div>
+<form action="/delete/{{ id }}" method="post" onsubmit="return confirm('Delete this chart permanently?')">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button>Delete</button></form></section>
+{% else %}<p>No charts yet. <a href="/">Create your first chart</a></p>{% endfor %}
+{% endblock %}
