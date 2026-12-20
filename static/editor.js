@@ -93,5 +93,9 @@ if (!el('save')) {
   });
 }
 const draft = sessionStorage.getItem(draftKey);
-load(JSON.parse(el('initial').textContent) || (draft && JSON.parse(draft)) || sample);
+const kind = el('initial').dataset.kind;
+const example = {...sample, kind};
+if (kind === 'Scatter') example.rows = sample.rows.map((r,i) => [i+1,r[1]]);
+const restore = !location.search && draft && JSON.parse(draft);
+load(JSON.parse(el('initial').textContent) || restore || example);
 sessionStorage.removeItem(draftKey);

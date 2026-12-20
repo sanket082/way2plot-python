@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+{% set info = {
+'Line': ('#5146df','Track changes over time.'),
+'Pie': ('#d34b72','Show parts of a whole.'),
+'Bar': ('#087f79','Compare categories side by side.'),
+'Area': ('#2669cc','Highlight volume over time.'),
+'Scatter': ('#b9641d','Explore how two numbers relate.'),
+'Database': ('#7050bf','Draw tables and connect columns.')
+} %}
+<div class="intro"><h1>What would you like to create?</h1>
+<p>Start with sample data, import a CSV, or sketch a database schema.</p></div>
+<div class="tiles">
+{% for k in kinds + ('Database',) %}
+<a class="tile" style="--ink:{{ info[k][0] }}" href="{{ '/stencil' if k=='Database' else '/studio?kind='+k }}">
+<svg aria-hidden="true" viewBox="0 0 300 130" fill="currentColor">
+{% if k in ['Area','Line'] %}
+{% if k=='Area' %}<path opacity=".22" d="M28 94L69 60L110 79L151 36L192 53L233 28L272 44V111H28Z"/>{% endif %}
+<path d="M28 94L69 60L110 79L151 36L192 53L233 28L272 44" stroke="currentColor" stroke-width="4" fill="none" stroke-linejoin="round"/>
+{% for y in [94,60,79,36,53,28,44] %}<circle cx="{{ 28+loop.index0*41 }}" cy="{{ y }}" r="5" stroke="white" stroke-width="2"/>{% endfor %}
+{% elif k=='Pie' %}
+<circle cx="150" cy="65" r="49" fill="#f6ac69"/><path d="M150 65V16A49 49 0 0 1 179 104Z" stroke="white" stroke-width="3"/>
+<path d="M150 65L179 104A49 49 0 0 1 103 51Z" fill="#9070ce" stroke="white" stroke-width="3"/>
+{% elif k=='Bar' %}
+{% for h in [39,68,50,87,72,97] %}<rect x="{{ 39+loop.index0*39 }}" y="{{ 113-h }}" width="26" height="{{ h }}" rx="4" opacity="{{ 0.5+loop.index0*0.1 }}"/>{% endfor %}
+{% elif k=='Scatter' %}
+{% for y in [95,77,102,61,82,76,48,63,82,37,64,51,28,46,19,37] %}<circle cx="{{ 32+loop.index0*16 }}" cy="{{ y }}" r="6" opacity="{{ 0.55+loop.index0%3*0.2 }}"/>{% endfor %}
+{% else %}
+<path d="M124 53H150V83H176" fill="none" stroke="currentColor" stroke-width="3"/>
+{% for x,y in [(35,18),(176,47)] %}<g transform="translate({{ x }},{{ y }})"><rect width="89" height="65" rx="6"/><rect x="2" y="17" width="85" height="46" rx="4" fill="white"/><path d="M12 30h60M12 41h38M12 52h51" stroke="currentColor" opacity=".55" stroke-width="4"/></g>{% endfor %}
+{% endif %}
+</svg>
+<strong>{{ k+' chart' if k!='Database' else 'Database stencil' }} <span>→</span></strong>
+<p>{{ info[k][1] }}</p></a>
+{% endfor %}
+</div>
+{% endblock %}

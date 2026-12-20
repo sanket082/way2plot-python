@@ -112,11 +112,11 @@ def account(action):
                 return redirect('/account/login')
             session.clear()
             session.update(uid=uid, version=0)
-            return redirect('/')
+            return redirect('/studio')
         elif action == 'login' and user and user['active'] and check_password_hash(user['password'], password):
             session.clear()
             session.update(uid=user['id'], version=user['version'])
-            return redirect('/')
+            return redirect('/studio')
         else:
             flash('Check your details or use account recovery.')
     return render_template('account.html', action=action)
@@ -155,10 +155,26 @@ def owned(cid):
     return json.loads(row['data'])
 
 
+KINDS = ('Line', 'Pie', 'Bar', 'Area', 'Scatter')
+
+
 @app.get('/')
+def home():
+    return render_template('home.html', kinds=KINDS)
+
+
+@app.get('/stencil')
+def stencil():
+    return render_template('stencil.html')
+
+
+@app.get('/studio')
 @app.get('/edit/<int:cid>')
 def editor(cid=None):
-    return render_template('editor.html', cid=cid, chart=owned(cid) if cid else None)
+    kind = request.args.get('kind', 'Line')
+    if kind not in KINDS:
+        abort(404)
+    return render_template('editor.html', kinds=KINDS, kind=kind, cid=cid, chart=owned(cid) if cid else None)
 
 
 @app.get('/gallery')

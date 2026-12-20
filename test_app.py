@@ -66,3 +66,14 @@ def test_accounts(client, monkeypatch):
 @pytest.mark.parametrize('rows', [[], [['a', -1]], [['a', 0]], [['a', 'nan']], [['a', 1]]*21])
 def test_invalid_pie(client, rows):
     assert client.post('/plot/png', json=dict(DATA, kind='Pie', rows=rows)).status_code == 400
+
+
+def test_home_and_stencil(client):
+    home = client.get('/').text
+    for kind in ('Line','Pie','Bar','Area','Scatter'):
+        url = '/studio?kind=' + kind
+        assert url in home
+        assert f'data-kind="{kind}"' in client.get(url).text
+    assert client.get('/studio?kind=Missing').status_code == 404
+    assert 'href="/stencil"' in home
+    assert 'id="canvas"' in client.get('/stencil').text

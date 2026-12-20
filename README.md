@@ -31,10 +31,10 @@ Open [Way2Plot](http://127.0.0.1:5000). Stop with Ctrl+C. The app creates its da
 
 ## Make a chart
 
-1. Edit the example or import a simple two-column UTF-8 CSV under 100 KB. Use plain labels without embedded commas or quotes, followed by decimal numbers. An optional header is detected when the second field is nonnumeric.
+1. Choose a chart tile on the homepage. Edit the example or import a simple two-column UTF-8 CSV under 100 KB. Use plain labels without embedded commas or quotes, followed by decimal numbers. An optional header is detected when the second field is nonnumeric.
 2. Choose Line, Bar, Area, Pie or Scatter. Scatter requires numeric X values. Pie accepts up to 20 nonnegative values with a positive total. Other types accept up to 200 rows.
 3. Set the title, axis labels and color. Download PNG or SVG without an account.
-4. Register to save. Open **My charts** to edit or delete. Saving an existing chart updates it. Click the logo for a new chart.
+4. Register to save. Open **My charts** to edit or delete. Saving an existing chart updates it. Click the logo to return home and choose another tile.
 
 ```csv
 Month,Orders
@@ -66,3 +66,13 @@ python -m pytest -q
 ```
 
 Tests use temporary databases and mocked SMTP.
+
+## Draw a database schema
+
+Open **Database stencil** from the header or the sixth home tile. Start from the example or click **Clear** for a blank canvas.
+
+- Choose **+ Table**, name the table and add columns with their data types. Mark primary and foreign keys with PK and FK.
+- Drag a title to move the table. Use **Edit** to rename or remove tables and columns.
+- Click a column in each table to draw a connection. Click a line to remove it. Use **Undo** to reverse changes.
+- The current diagram autosaves in this browser, separately for guests and each signed-in account. Browser storage is local to the site and accessible to anyone with access to that browser profile. Save JSON before switching devices or clearing storage.
+- Use **Open JSON** to restore an editable diagram and **Export SVG** for a scalable illustration. Diagrams are visual only and do not modify a database.

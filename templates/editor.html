@@ -7,7 +7,7 @@
 <section class="card">
 <h2>Design</h2>
 <label>Chart title<input id="title" maxlength="70"></label>
-<div class="pair"><label>Chart type<select id="kind">{% for kind in ['Line','Pie','Bar','Area','Scatter'] %}<option>{{ kind }}</option>{% endfor %}</select></label>
+<div class="pair"><label>Chart type<select id="kind">{% for kind in kinds %}<option>{{ kind }}</option>{% endfor %}</select></label>
 <label>Color<input type="color" id="color"></label></div>
 <div class="pair" id="axes"><label>X-axis<input id="x" maxlength="40"></label><label>Y-axis<input id="y" maxlength="40"></label></div>
 <hr>
@@ -22,6 +22,6 @@
 <div class="flex"><span id="status" role="status"></span><button id="sample">Load example</button></div>
 </section>
 </div>
-<script id="initial" type="application/json">{{ chart|tojson }}</script>
+<script id="initial" data-kind="{{ kind }}" type="application/json">{{ chart|tojson }}</script>
 <script src="/static/editor.js"></script>
 {% endblock %}

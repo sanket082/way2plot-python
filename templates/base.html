@@ -2,11 +2,15 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="csrf" content="{{ csrf_token() }}">
-<title>Way2Plot · Chart studio</title>
+<title>Way2Plot · {{ request.endpoint|capitalize }}</title>
 <link rel="stylesheet" href="/static/style.css">
 </head><body>
 <header><nav>
 <a class="brand" href="/"><svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#5146df"/><path d="M7 21L13 13L18 17L25 9" stroke="white" stroke-width="3" stroke-linecap="round" fill="none"/></svg>Way2Plot</a>
+<div class="links">
+{% for url,label in [('/', 'Home'),('/studio','Chart studio'),('/stencil','Database stencil')] %}
+<a href="{{ url }}" {% if request.path == url or (url=='/studio' and request.endpoint=='editor') %}aria-current="page"{% endif %}>{{ label }}</a>
+{% endfor %}</div>
 {% if g.user %}
 <a href="/gallery">My charts</a><a href="/account/change">Password</a>
 <form method="post" action="/logout"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button>Sign out</button></form>
